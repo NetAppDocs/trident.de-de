@@ -19,6 +19,31 @@ WARNING: Der `tridentctl` Binary for Linux, die in der ZIP-Datei des Installatio
 
 
 
+[[whats-new-in-26-10-2]]
+== Was ist neu in 26.10.2
+
+Erfahren Sie, was neu ist in NetApp Trident und Trident Protect, einschließlich Verbesserungen, Fehlerbehebungen und veralteter Funktionen.
+
+
+
+[[trident]]
+=== Trident
+
+
+
+==== Korrekturen
+
+* *Kubernetes*:
++
+** Ein durch gleichzeitige `NodePublish`Aufrufe verursachter Absturz wurde behoben.
+** Ein Problem wurde behoben, bei dem während der Backend-Initialisierung nur eine Teilmenge der möglichen SVM-Daten-LIFs erkannt wurde, was sich auf nachfolgende iSCSI-Volume-Anbindungen auswirkte.
+** Metadaten für Volume-Klone wurden korrigiert, sodass TridentVolume die angeforderte StorageClass und den angeforderten AccessMode aufzeichnet, wenn über mehrere StorageClasses hinweg auf demselben Backend geklont wird, auch wenn gleichzeitige Verarbeitung aktiviert ist (Problem link:https://github.com/NetApp/trident/issues/1162["#1162"]).
+
+
+
+
+
+
 [[whats-new-in-26-10-1]]
 == Was ist neu in 26.10.1
 

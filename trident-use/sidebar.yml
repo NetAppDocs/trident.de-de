@@ -32,7 +32,7 @@ entries:
       url: "/trident-use/gcnv-auto-tiering.html"
     - title: ONTAP Modus Speicherpools konfigurieren
       url: "/trident-use/gcnv-ontap-mode.html"
-  - title: NetApp HCI oder SolidFire
+  - title: Element Software
     url: "/trident-use/element.html"
   - title: ONTAP-SAN-Treiber
     entries:

@@ -326,12 +326,6 @@ Einige der Best Practices-Dokumentationen sind unten aufgeführt. Suchen Sie die
 * https://www.netapp.com/pdf.html?item=/media/10507-tr4639.pdf["Konfigurieren von SolidFire für Linux"^]
 
 
-*NetApp HCI*
-
-* https://docs.netapp.com/us-en/hci/docs/hci_prereqs_overview.html["Voraussetzungen für die NetApp HCI-Implementierung"^]
-* https://docs.netapp.com/us-en/hci/docs/concept_nde_access_overview.html["Rufen Sie die NetApp Deployment Engine auf"^]
-
-
 *Anwendung Best Practices Informationen*
 
 * https://docs.netapp.com/us-en/ontap-apps-dbs/mysql/mysql-overview.html["Best Practices für MySQL auf ONTAP"^]

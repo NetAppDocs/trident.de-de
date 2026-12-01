@@ -515,7 +515,7 @@ Weitere Informationen finden Sie auf den folgenden Seiten:
 [[element-software-configuration]]
 == Konfiguration von Element Software
 
-Zusätzlich zu den Werten einer globalen Konfiguration sind bei Verwendung von Element Software (NetApp HCI/SolidFire) diese Optionen verfügbar.
+Zusätzlich zu den globalen Konfigurationswerten stehen Ihnen bei Verwendung der Element-Software (SolidFire) folgende Optionen zur Verfügung.
 
 [cols="3*"]
 |===

@@ -387,7 +387,7 @@ Weitere Informationen zum Erstellen dieser Objekte finden Sie unter link:../trid
 [[trident-storagepool-objects]]
 == Trident-Objekte `StoragePool`
 
-Speicherpools stellen die verschiedenen Speicherorte dar, die auf jedem Backend für die Bereitstellung zur Verfügung stehen. Für ONTAP entsprechen diese Aggregaten in SVMs. Bei NetApp HCI/ SolidFire entsprechen diese den vom Administrator festgelegten QoS-Bändern. Jeder Speicherpool verfügt über eine Reihe unterschiedlicher Speicherattribute, die seine Leistungsmerkmale und Datenschutzeigenschaften definieren.
+Storage Pools stellen die verschiedenen Speicherorte dar, die auf jedem Backend für die Provisionierung verfügbar sind. Bei ONTAP entsprechen diese den Aggregaten in SVMs. Bei SolidFire entsprechen diese den vom Administrator festgelegten QoS-Bändern. Jeder Storage Pool verfügt über eine Reihe spezifischer Storage Attribute, die seine Performance- und Datenschutzeigenschaften definieren.
 
 Im Gegensatz zu den anderen Objekten hier werden Storage-Pool-Kandidaten immer automatisch erkannt und gemanagt.
 
