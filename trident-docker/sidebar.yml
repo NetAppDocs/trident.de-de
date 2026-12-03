@@ -9,8 +9,9 @@ entries:
 - title: Aktualisieren oder deinstallieren Sie Trident
   url: "/trident-docker/upgrade-uninstall-docker.html"
 - title: Arbeiten mit Volumes
-  url: "/trident-docker/volumes-docker.html"
   entries:
+  - title: Überblick
+    url: "/trident-docker/volumes-docker.html"
   - title: Treiberspezifische Volume-Optionen
     url: "/trident-docker/volume-driver-options.html"
 - title: Sammelt Protokolle

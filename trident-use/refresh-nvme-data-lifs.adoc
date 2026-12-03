@@ -1,7 +1,7 @@
 ---
 sidebar: sidebar 
 permalink: trident-use/refresh-nvme-data-lifs.html 
-keywords: Trident, NVMe, NVMe/TCP, data LIF, ONTAP SAN, ASA r2 
+keywords: Trident, NVMe, NVMe TCP, data LIF, ONTAP SAN, ASA r2 
 summary: Die Konfiguration von Trident ermöglicht die Aktualisierung von NVMe-Daten-LIFs für veröffentlichte Volumes. 
 ---
 = Aktualisierung von NVMe-Daten-LIFs
