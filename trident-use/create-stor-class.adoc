@@ -19,7 +19,11 @@ Konfigurieren Sie ein Kubernetes StorageClass-Objekt und erstellen Sie die Stora
 [[configure-a-kubernetes-storageclass-object]]
 == Konfigurieren Sie ein Kubernetes StorageClass-Objekt
 
-Das https://kubernetes.io/docs/concepts/storage/storage-classes/["Kubernetes StorageClass-Objekt"^] identifiziert Trident als bereitstellung, die für diese Klasse verwendet wird. Trident erklärt, wie ein Volume bereitgestellt wird. Beispiel:
+Die https://kubernetes.io/docs/concepts/storage/storage-classes/["Kubernetes StorageClass-Objekt"^] identifiziert Trident als Provisionierer und legt fest, wie Trident Volumes provisionieren soll.
+
+Der `media` Parameter ist optional, auch für NAS-Treiber. Wenn er angegeben wird, filtert er Storage Pools auf diejenigen, die den angeforderten Medientyp (`hdd`, `hybrid` oder `ssd`) angeben. Ein Pool muss außerdem die übrigen StorageClass Anforderungen erfüllen. Wenn kein Pool alle Anforderungen erfüllt, kann Trident das Volume nicht provisionieren. Auf `media` kann verzichtet werden, sofern Pools nicht nach Medientyp gefiltert werden müssen.
+
+Das folgende Beispiel gibt Folgendes nicht an `media`:
 
 [source, yaml]
 ----
@@ -33,7 +37,6 @@ mountOptions:
   - nolock
 parameters:
   backendType: "ontap-nas"
-  media: "ssd"
 allowVolumeExpansion: true
 volumeBindingMode: Immediate
 ----

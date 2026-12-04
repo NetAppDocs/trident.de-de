@@ -131,11 +131,29 @@ storageClassMapping:
 [[supported-annotations]]
 == Unterstützte Anmerkungen
 
-In diesem Abschnitt werden die unterstützten Anmerkungen zum Konfigurieren verschiedener Verhaltensweisen im System aufgelistet. Wenn eine Anmerkung nicht explizit vom Benutzer festgelegt wird, verwendet das System den Standardwert.
+Dieser Abschnitt listet die unterstützten Annotationen zur Konfiguration verschiedener Verhaltensweisen im System auf. Sie werden unter `metadata.annotations` in der entsprechenden benutzerdefinierten Ressource hinzugefügt. Wenn eine Annotation nicht explizit festgelegt ist, verwendet das System den Standardwert.
 
-[cols="1,1,3,1"]
+[cols="1,1,4,2"]
 |===
 | Anmerkung | Typ | Beschreibung | Standardwert 
+
+
+| protect.trident.netapp.io/delete-exclusion-list-add | Zeichenfolge | Durch Kommas getrennte `group/Kind`Einträge, die zusätzlich zu den integrierten Ausschlüssen von ResourceDelete ausgeschlossen werden (das heißt, deren Löschung verhindert wird). Für Core API Typen werden `Kind` oder `/Kind` verwendet. Gilt für `BackupInplaceRestore`, `SnapshotInplaceRestore`, `ReplicateSnapshotRestore`, `ShutdownSnapshot` und `AppMirrorRelationship`. | Nicht festgelegt 
+
+
+| protect.trident.netapp.io/delete-exclusion-list-remove | Zeichenfolge | Durch Kommas getrennte `group/Kind`Einträge, die aus der Ausschlussliste ResourceDelete entfernt werden, damit diese Typen gelöscht werden können. Zum Beispiel `route.openshift.io/Route`. Für Kern-API-Typen wird `Kind`oder `/Kind`verwendet. Gilt für `BackupInplaceRestore`, `SnapshotInplaceRestore`, `ReplicateSnapshotRestore`, `ShutdownSnapshot` und `AppMirrorRelationship`. | Nicht festgelegt 
+
+
+| protect.trident.netapp.io/restore-namespace-annotations-exclusion-add | Zeichenfolge | Durch Kommas getrennte Namespace-Annotationsschlüssel, die beim Wiederherstellen nicht aus dem Archiv kopiert werden sollen. Gilt für `BackupRestore`, `SnapshotRestore`, `BackupInplaceRestore`, `SnapshotInplaceRestore`, `ReplicateSnapshotRestore` und `AppMirrorRelationship`. | Nicht festgelegt 
+
+
+| protect.trident.netapp.io/restore-namespace-annotations-exclusion-remove | Zeichenfolge | Durch Kommas getrennte Namespace-Annotationsschlüssel, die wiederhergestellt werden sollen, auch wenn sie andernfalls ausgeschlossen würden. Gilt für `BackupRestore`, `SnapshotRestore`, `BackupInplaceRestore`, `SnapshotInplaceRestore`, `ReplicateSnapshotRestore`, und `AppMirrorRelationship`. | Nicht festgelegt 
+
+
+| protect.trident.netapp.io/restore-skip-all-namespace-annotations | Zeichenfolge | Auf `"true"` festgelegt, um das Kopieren aller Namespace-Annotationen aus dem Archiv während der Wiederherstellung zu überspringen. Gilt für `BackupRestore`, `SnapshotRestore`, `BackupInplaceRestore`, `SnapshotInplaceRestore`, `ReplicateSnapshotRestore` und `AppMirrorRelationship`. | Nicht festgelegt 
+
+
+| protect.trident.netapp.io/restore-skip-all-namespace-labels | Zeichenfolge | Festgelegt auf `"true"`, um das Kopieren aller Namespace-Labels aus dem Archiv bei der Wiederherstellung zu überspringen. Gilt für `BackupRestore`, `SnapshotRestore`, `BackupInplaceRestore`, `SnapshotInplaceRestore`, `ReplicateSnapshotRestore` und `AppMirrorRelationship`. | Nicht festgelegt 
 
 
 | protect.trident.netapp.io/data-mover-timeout-sec | Zeichenfolge | Die maximal zulässige Zeit (in Sekunden), für die der Data Mover-Vorgang angehalten werden darf. | "300" 

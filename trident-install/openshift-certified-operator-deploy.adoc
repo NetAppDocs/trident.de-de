@@ -21,6 +21,9 @@ Bevor Sie mit der Installation beginnen, link:../trident-get-started/requirement
 IMPORTANT: Löschen Sie die `TridentOrchestrator` benutzerdefinierte Ressource (CR) während des Deinstallationsvorgangs nicht. Die `TridentOrchestrator` CR bewahrt Ihre Backend- und Speicherklassenkonfiguration, die nach der Installation des zertifizierten Operators erforderlich ist.
 
 
+NOTE: Wenn Sie  `k8sTimeout` im  `TridentOrchestrator` CR konfigurieren, ist eine ganze Zahl in Sekunden anzugeben (z. B.  `180`). Ein Dauersuffix wie  `s` (`180s` ist ungültig.
+
+
 
 [[switch-from-the-community-operator]]
 == Wechseln Sie vom Community Operator

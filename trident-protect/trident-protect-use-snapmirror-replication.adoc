@@ -103,6 +103,9 @@ In der folgenden Tabelle wird der Status des Beispiel-Ziel-Namespace nach der Wi
 
 |===
 
+NOTE: Sie können Annotationen auf  `AppMirrorRelationship` verwenden, um ResourceDelete-Ausschlüsse und Namespace-Metadaten zu steuern, die bei Replikationsvorgängen wiederhergestellt werden. Einzelheiten sind unter link:trident-protect-restore-settings.html#supported-annotations["Unterstützte Anmerkungen"] zu finden.
+
+
 NOTE: Sie können Trident Protect so konfigurieren, dass Dateisysteme während Datensicherungsvorgängen eingefroren und wieder freigegeben werden. link:trident-protect-requirements.html#protecting-data-with-kubevirt-vms["Erfahren Sie mehr über die Konfiguration des Einfrierens von Dateisystemen mit Trident Protect."].
 
 

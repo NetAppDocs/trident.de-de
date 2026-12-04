@@ -76,7 +76,7 @@ Bei Verwendung der Cloud-Identität auf einem AKS-Cluster auf Workload-Identitä
 
 
 | `k8sTimeout`  a| 
-Timeout für Kubernetes Operationen, angegeben als ganze Zahl in Sekunden.
+Timeout für Kubernetes-Operationen, angegeben als ganze Zahl in Sekunden. Für 180 Sekunden lautet der Eintrag  `180`; ein Dauersuffix wie  `180s` wird nicht verwendet.
 
 
 NOTE: Der `k8sTimeout` Der Parameter ist nur für die Trident -Installation anwendbar.

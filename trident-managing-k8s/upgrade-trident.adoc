@@ -39,11 +39,11 @@ Beachten Sie beim Upgrade auf die neueste Version von Trident Folgendes:
 
 Trident-Versionen folgen einer datumbasierten Namenskonvention `YY.MM`, wobei „YY“ die letzten beiden Ziffern des Jahres und „MM“ der Monat ist. Dot-Releases folgen einer `YY.MM.X` Konvention, wobei „X“ der Patch-Level ist. Sie wählen die Version, auf die Sie aktualisieren möchten, basierend auf der Version aus, von der Sie aktualisieren.
 
-* Sie können ein direktes Upgrade auf jede Zielversion durchführen, die sich innerhalb eines Fensters mit vier Versionen Ihrer installierten Version befindet. Sie können beispielsweise direkt von 24.06 (oder einer beliebigen 24.06-Dot-Version) auf 25.06 aktualisieren.
-* Bei einer Aktualisierung von einer Version außerhalb des Vier-Versions-Fensters ist ein mehrstufiges Upgrade erforderlich. Verwenden Sie die Upgrade-Anweisungen für die frühere Version, von der Sie aktualisieren, um auf die neueste Version innerhalb des Vier-Versions-Fensters zu aktualisieren. Wenn beispielsweise Version 23.07 verwendet wird und ein Upgrade auf 25.06 erfolgen soll:
+* Sie können ein direktes Upgrade auf jedes Ziel-Release durchführen, das innerhalb eines Fensters von drei Releases Ihrer installierten Version liegt. Beispielsweise können Sie direkt von 25.10 (oder einem beliebigen 25.10 Dot Release) auf 26.06 aktualisieren.
+* Wenn ein Upgrade von einer Version außerhalb des Drei-Versions-Fensters erfolgt, ist ein mehrstufiges Upgrade erforderlich. Dabei sind die Upgrade-Anweisungen für die frühere Version, von der das Upgrade erfolgt, zu verwenden, um auf die neueste Version innerhalb des Drei-Versions-Fensters zu aktualisieren. Beispiel: Wenn Sie Version 25.06 verwenden und auf 26.10 aktualisieren möchten:
 +
-.. Erstes Upgrade vom 23.07. auf 24.06.
-.. Dann Upgrade von 24.06 auf 25.06.
+.. Erstes Upgrade von 25.06 auf 26.02.
+.. Führen Sie dann ein Upgrade von 26.02 auf 26.10 durch.
 
 
 

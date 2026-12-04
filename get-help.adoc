@@ -111,7 +111,7 @@ Es gibt eine lebendige öffentliche Gemeinschaft von Container-Nutzer (einschlie
 [[netapp-technical-support]]
 == Technischer Support von NetApp
 
-Um Hilfe mit Trident zu erhalten, erstellen Sie ein Support Bundle mit `tridentctl logs -a -n trident` und senden Sie es an `NetApp Support <Getting Help>`.
+Für Hilfe zu Trident kann ein Support-Bundle durch Ausführen von `tridentctl logs -a -n trident` erstellt werden. Wenn Sie einen Support-Fall eröffnen, fügen Sie das Bundle an oder stellen Sie es Ihrem NetApp Support-Mitarbeiter zur Verfügung. Zum Eröffnen eines Falls wenden Sie sich an link:https://www.netapp.com/company/contact-us/support/["NetApp Support"^].
 
 
 

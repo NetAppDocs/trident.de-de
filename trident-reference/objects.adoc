@@ -171,7 +171,7 @@ Diese Parameter bestimmen, welche in Trident gemanagten Storage Pools zur Bereit
 | Attribut | Typ | Werte | Angebot | Anfrage | Unterstützt von 
 
 
-| Medien^1^ | Zeichenfolge | hdd, Hybrid, ssd | Pool enthält Medien dieser Art. Beides bedeutet Hybrid | Medientyp angegeben | ontap-nas, ontap-nas-Economy, ontap-nas-Flexgroup, ontap-san, solidfire-san 
+| Medien^1^ | Zeichenfolge | hdd, Hybrid, ssd | Pool gibt diesen Medientyp an; `hybrid` zeigt sowohl HDD als auch SSD an | Optionaler Medientyp zum Filtern geeigneter Pools | ontap-nas, ontap-nas-Economy, ontap-nas-Flexgroup, ontap-san, solidfire-san 
 
 
 | Bereitstellungstyp | Zeichenfolge | Dünn, dick | Pool unterstützt diese Bereitstellungsmethode | Bereitstellungsmethode angegeben | Thick: All ONTAP; Thin: Alle ONTAP und solidfire-san 
@@ -196,6 +196,8 @@ ontap-nas, ontap-nas-economy, ontap-nas-flexgroup, ontap-san, solidfire-san, azu
 ^1^: Nicht unterstützt von ONTAP Select-Systemen
 
 In den meisten Fällen beeinflussen die angeforderten Werte direkt die Bereitstellung. Wenn Sie beispielsweise Thick Provisioning anfordern, entsteht ein Volume mit Thick Provisioning. Ein Element Storage-Pool nutzt jedoch den angebotenen IOPS-Minimum und das Maximum, um QoS-Werte anstelle des angeforderten Werts festzulegen. In diesem Fall wird der angeforderte Wert nur verwendet, um den Speicherpool auszuwählen.
+
+Das `media` Attribut ist optional, auch für NAS-Treiber. Wenn es angegeben wird, filtert es Pools zusätzlich zu den anderen angeforderten Attributen nach Medientyp. Wenn kein Pool alle angeforderten Attribute erfüllt, kann Trident das Volume nicht provisionieren. Auf `media` kann verzichtet werden, sofern Pools nicht nach Medientyp gefiltert werden müssen.
 
 Im Idealfall können Sie verwenden `attributes` Um die Eigenschaften des Storage zu modellieren, können Sie die Anforderungen einer bestimmten Klasse erfüllen. Trident erkennt und wählt automatisch Storage Pools aus, die mit _all_ der übereinstimmen `attributes` Die Sie angeben.
 
