@@ -55,6 +55,8 @@ Die folgenden Treiber unterstützen die Controller-Skalierbarkeit bei allgemeine
 * `solidfire-san`
 
 
+Die Unterstützung für gleichzeitige Verarbeitung für `ontap-nas-economy` und `ontap-san-economy` wurde in Trident 26.02 als Technical Preview eingeführt und ist seit Trident 26.06 allgemein verfügbar. In Trident 26.10 unterstützen beide Treiber gleichzeitige Verarbeitung mit allgemeiner Verfügbarkeit. Die Aktivierung erfolgt über die globale `enableConcurrency` Option, die in <<enable-controller-scalability,Controller-Skalierbarkeit aktivieren>> beschrieben ist; es gibt keine separate Einstellung pro Treiber.
+
 [NOTE]
 ====
 Die  `google-cloud-netapp-volumes` und  `google-cloud-netapp-volumes-san` Treiber unterscheiden sich. Trident unterstützt nur  `google-cloud-netapp-volumes`.  `google-cloud-netapp-volumes-san` sollte in Backend-Konfigurationen oder Beispielen nicht verwendet werden.

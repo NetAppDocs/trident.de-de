@@ -37,6 +37,20 @@ parameters:
 allowVolumeExpansion: true
 volumeBindingMode: Immediate
 ----
+Für iSCSI Persistent Volumes auf RHEL- oder RHCOS-Worker-Knoten aktiviert die `discard`Mount-Option in der StorageClass die integrierte Speicherplatzfreigabe:
+
+[source, yaml]
+----
+apiVersion: storage.k8s.io/v1
+kind: StorageClass
+metadata:
+  name: ontap-san-discard
+provisioner: csi.trident.netapp.io
+mountOptions:
+  - discard
+parameters:
+  backendType: "ontap-san"
+----
 Einzelheiten zur Interaktion von Storage-Klassen mit den `PersistentVolumeClaim` Parametern und zur Steuerung, wie Trident Volumes provisioniert, finden Sie unterlink:../trident-reference/objects.html["Kubernetes und Trident Objekte"].
 
 

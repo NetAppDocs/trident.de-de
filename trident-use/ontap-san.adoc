@@ -101,11 +101,21 @@ ROX und RWX sind im Filesystem-Volume-Modus nicht verfügbar.
 `xfs`, `ext3`, `ext4`
 
 |===
+
+
+[[choosing-between-ontap-san-and-ontap-san-economy]]
+== Die Wahl zwischen `ontap-san` und `ontap-san-economy`
+
+Der `ontap-san` Treiber erstellt für jede PVC ein dediziertes FlexVol Volume und eine LUN. Der `ontap-san-economy` Treiber erstellt stattdessen jede PVC als LUN in einem gemeinsamen Pool von FlexVol Volumes. Die `lunsPerFlexvol` Backend-Option steuert die maximale Anzahl von LUNs, die Trident in jedem FlexVol platziert; der Standardwert ist 100, und der Wert kann auf 50 bis 200 festgelegt werden.
+
+Da mehrere PVCs sich jedes FlexVol mit `ontap-san-economy` anderen teilen, kann dieser Treiber mehr PVCs unterstützen als eine Umgebung, die pro PVC ein ONTAP Volume erstellt. Dies ist mit „persistent volume usage count higher than supported ONTAP volume limits“ gemeint: Die Anzahl der angeforderten PVCs würde den ONTAP Grenzwert für FlexVol Volumes überschreiten, nicht dass sich die Storage Kapazität oder der ONTAP Grenzwert selbst erhöht. Economy Pools verwenden weiterhin FlexVol Volumes und LUNs und unterliegen ihren jeweiligen ONTAP Grenzwerten.
+
+ `ontap-san-economy` sollte gewählt werden, wenn die erwartete Anzahl an PVCs ein dediziertes FlexVol pro PVC unpraktisch macht und iSCSI Ihre Anforderungen erfüllt.  `ontap-san` sollte verwendet werden, wenn FC oder NVMe/TCP erforderlich ist oder wenn jede PVC über ein dediziertes FlexVol verfügen muss. Da Einstellungen und Vorgänge auf FlexVol Ebene für alle LUNs in einem gemeinsam genutzten FlexVol gelten, sollten die Funktionsunterschiede und Einschränkungen in link:../trident-reco/integrate-trident.html["Trident Integration mit Kubernetes"] vor der Auswahl des Economy-Treibers geprüft werden.
+
 [WARNING]
 ====
-* Nutzung `ontap-san-economy` Nur wenn die Nutzungszahl für persistente Volumes voraussichtlich höher ist als link:https://docs.netapp.com/us-en/ontap/volumes/storage-limits-reference.html["Unterstützte ONTAP-Volume-Größen"^].
-* Nutzung `ontap-nas-economy` Nur wenn die Nutzungszahl für persistente Volumes voraussichtlich höher ist als link:https://docs.netapp.com/us-en/ontap/volumes/storage-limits-reference.html["Unterstützte ONTAP-Volume-Größen"^] Und das `ontap-san-economy` Treiber kann nicht verwendet werden.
-* Verwenden Sie ihn nicht `ontap-nas-economy` Wenn Sie die Notwendigkeit von Datensicherung, Disaster Recovery oder Mobilität erwarten.
+* Diese  `ontap-san-economy` Option kommt nur in Frage, wenn die Anzahl der PVCs voraussichtlich die unterstützten Grenzwerte für ONTAP Volumes überschreitet und iSCSI Ihre Anforderungen erfüllt. Weitere Informationen finden sich in der obigen Erläuterung und in der link:https://docs.netapp.com/us-en/ontap/volumes/storage-limits-reference.html["Unterstützte ONTAP-Volume-Größen"^].
+* Wenn Bedarf an Datenschutz, Disaster Recovery oder Mobilität zu erwarten ist, ist  `ontap-nas-economy` nicht geeignet.
 * Die automatische Größenanpassung von ONTAP Volumes wird mit `ontap-san` und `ontap-san-economy` unterstützt. Sie wird nicht mit ONTAP NAS Treibern unterstützt. Einzelheiten und Einschränkungen sind in link:ontap-autosize.html["Konfiguration der automatischen Größenanpassung für ONTAP Volume"] beschrieben.
 
 

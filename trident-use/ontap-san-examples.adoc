@@ -68,7 +68,7 @@ NOTE: Wenn Sie „vsadmin“-Anmeldedaten verwenden, `managementLIF` muss dies d
 | `chapInitiatorSecret` | CHAP-Initiatorschlüssel. Erforderlich, wenn `useCHAP=true` | „“ 
 
 
-| `labels` | Satz willkürlicher JSON-formatierter Etiketten für Volumes | „“ 
+| `labels` | Sammlung beliebiger JSON-formatierter Bezeichnungen zur Anwendung auf Volumes im ONTAP Storage-System. Dies sind Storage-Volume-Bezeichnungen, keine Kubernetes-Bezeichnungen auf dem PersistentVolume (PV). | „“ 
 
 
 | `chapTargetInitiatorSecret` | Schlüssel für CHAP-Zielinitiator. Erforderlich, wenn `useCHAP=true` | „“ 
@@ -109,17 +109,17 @@ NOTE: Wird das Aggregat in SVM aktualisiert, erfolgt die Aktualisierung in Tride
 
 *Nicht für ASA r2-Systeme angeben*.
 
-*Nicht angeben, wenn  `useBalancedPlacement` auf  `true` gesetzt ist.*
+*Nicht angeben, wenn  `useBalancedPlacement` auf  `"true"` gesetzt ist.*
  a| 
 „“
 
 
 
 | `useBalancedPlacement`  a| 
-Aggregatauswahl für neue Volumes an ONTAP [Boolescher Wert]. Erfordert ONTAP 9.19.1 oder höher und  `useREST` auf  `true` gesetzt. Kann nicht mit  `aggregate` kombiniert werden.
+Die Aggregatauswahl für neue Volumes wird an ONTAP delegiert. Die Aktivierung erfolgt durch Festlegen auf die Zeichenfolge `"true"`. Erfordert ONTAP 9.19.1 oder höher und, dass `useREST` auf `true` festgelegt ist. Kann nicht mit `aggregate` kombiniert werden.
 
 Siehe link:ontap-balanced-placement.html["Ausgewogene Platzierung mit ONTAP Backends verwenden"] für Anforderungen und Beispiele.
-| `false` 
+| `"false"` 
 
 
 | `limitAggregateUsage` | Bereitstellung fehlgeschlagen, wenn die Nutzung über diesem Prozentsatz liegt. Wenn Sie ein Amazon FSX für NetApp ONTAP-Backend verwenden, geben Sie nicht an `limitAggregateUsage`. Die angegebenen `fsxadmin` und `vsadmin` enthalten nicht die erforderlichen Berechtigungen, um die aggregierte Nutzung abzurufen und sie mit Trident zu begrenzen. *Nicht für ASA r2-Systeme angeben*. | „“ (nicht standardmäßig durchgesetzt) 
@@ -435,7 +435,7 @@ managementLIF: 10.0.0.1
 svm: svm_iscsi
 username: vsadmin
 password: <password>
-useBalancedPlacement: true
+useBalancedPlacement: "true"
 ----
 ====
 .Beispiel für NVMe/TCP
